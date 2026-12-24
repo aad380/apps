@@ -68,16 +68,17 @@ public class LocalTankServer implements GameManager, Runnable {
         thread.start();
     }
 
-    public void stop() {
+    // Waits for the current tick to finish, so the space is never cleared under it.
+    public synchronized void stop() {
         if (thread == null) {
             return;
         }
+        thread.interrupt();
+        thread = null;
         if (mainTank != null) {
             mainPlayer.deviceKilled();
         }
         space.stop();
-        thread.stop();
-        thread = null;
     }
 
     public void addObject(GameObject object) {
@@ -164,6 +165,9 @@ public class LocalTankServer implements GameManager, Runnable {
         for (int step = 0; true; ++step) {
             beginTime = System.currentTimeMillis();
             synchronized (this) {
+                if (thread != Thread.currentThread()) {
+                    return; // stopped
+                }
                 if (step % 3 == 0) {
                     moveBullets();
                     //mainTank.step ();

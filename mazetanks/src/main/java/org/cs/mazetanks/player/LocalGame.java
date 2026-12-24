@@ -196,6 +196,7 @@ public class LocalGame extends Frame implements Player {
     } // doPause
 
     void doQuit() {
+        server.stop();
         tank = null;
         server = null;
         space = null;
