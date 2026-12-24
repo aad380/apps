@@ -20,7 +20,7 @@ class Cell {
             GOLD_TYPE = 4,
             SILVER_TYPE = 5,
             BORDER_TYPE = 6,
-            DID_SNAKE_TYPE = 7,
+            DEAD_SNAKE_TYPE = 7,
 
     BLANK = 0,
 
@@ -51,20 +51,20 @@ class Cell {
             BORDER_RU = 24,
             BORDER_RD = 25,
             BORDER_LD = 26,
-            DID_SNAKE_HEAD_R = 27,
-            DID_SNAKE_HEAD_L = 28,
-            DID_SNAKE_HEAD_U = 29,
-            DID_SNAKE_HEAD_D = 30,
-            DID_SNAKE_BODY_H = 31,
-            DID_SNAKE_BODY_V = 32,
-            DID_SNAKE_BODY_RU = 33,
-            DID_SNAKE_BODY_RD = 34,
-            DID_SNAKE_BODY_LU = 35,
-            DID_SNAKE_BODY_LD = 36,
-            DID_SNAKE_TAIL_R = 37,
-            DID_SNAKE_TAIL_L = 38,
-            DID_SNAKE_TAIL_U = 39,
-            DID_SNAKE_TAIL_D = 40;
+            DEAD_SNAKE_HEAD_R = 27,
+            DEAD_SNAKE_HEAD_L = 28,
+            DEAD_SNAKE_HEAD_U = 29,
+            DEAD_SNAKE_HEAD_D = 30,
+            DEAD_SNAKE_BODY_H = 31,
+            DEAD_SNAKE_BODY_V = 32,
+            DEAD_SNAKE_BODY_RU = 33,
+            DEAD_SNAKE_BODY_RD = 34,
+            DEAD_SNAKE_BODY_LU = 35,
+            DEAD_SNAKE_BODY_LD = 36,
+            DEAD_SNAKE_TAIL_R = 37,
+            DEAD_SNAKE_TAIL_L = 38,
+            DEAD_SNAKE_TAIL_U = 39,
+            DEAD_SNAKE_TAIL_D = 40;
 
     private static final String separator = "/"; // File.separator doesn't work with jars :(
 
@@ -109,20 +109,20 @@ class Cell {
         addCell(BORDER_RU, BORDER_TYPE, "Border_ru.gif");
         addCell(BORDER_RD, BORDER_TYPE, "Border_rd.gif");
         addCell(BORDER_LD, BORDER_TYPE, "Border_ld.gif");
-        addCell(DID_SNAKE_HEAD_R, DID_SNAKE_TYPE, "DidSnakeHead_r.gif");
-        addCell(DID_SNAKE_HEAD_L, DID_SNAKE_TYPE, "DidSnakeHead_l.gif");
-        addCell(DID_SNAKE_HEAD_U, DID_SNAKE_TYPE, "DidSnakeHead_u.gif");
-        addCell(DID_SNAKE_HEAD_D, DID_SNAKE_TYPE, "DidSnakeHead_d.gif");
-        addCell(DID_SNAKE_BODY_H, DID_SNAKE_TYPE, "DidSnakeBody_h.gif");
-        addCell(DID_SNAKE_BODY_V, DID_SNAKE_TYPE, "DidSnakeBody_v.gif");
-        addCell(DID_SNAKE_BODY_RU, DID_SNAKE_TYPE, "DidSnakeBody_ru.gif");
-        addCell(DID_SNAKE_BODY_RD, DID_SNAKE_TYPE, "DidSnakeBody_rd.gif");
-        addCell(DID_SNAKE_BODY_LU, DID_SNAKE_TYPE, "DidSnakeBody_lu.gif");
-        addCell(DID_SNAKE_BODY_LD, DID_SNAKE_TYPE, "DidSnakeBody_ld.gif");
-        addCell(DID_SNAKE_TAIL_R, DID_SNAKE_TYPE, "DidSnakeTail_r.gif");
-        addCell(DID_SNAKE_TAIL_L, DID_SNAKE_TYPE, "DidSnakeTail_l.gif");
-        addCell(DID_SNAKE_TAIL_U, DID_SNAKE_TYPE, "DidSnakeTail_u.gif");
-        addCell(DID_SNAKE_TAIL_D, DID_SNAKE_TYPE, "DidSnakeTail_d.gif");
+        addCell(DEAD_SNAKE_HEAD_R, DEAD_SNAKE_TYPE, "DeadSnakeHead_r.gif");
+        addCell(DEAD_SNAKE_HEAD_L, DEAD_SNAKE_TYPE, "DeadSnakeHead_l.gif");
+        addCell(DEAD_SNAKE_HEAD_U, DEAD_SNAKE_TYPE, "DeadSnakeHead_u.gif");
+        addCell(DEAD_SNAKE_HEAD_D, DEAD_SNAKE_TYPE, "DeadSnakeHead_d.gif");
+        addCell(DEAD_SNAKE_BODY_H, DEAD_SNAKE_TYPE, "DeadSnakeBody_h.gif");
+        addCell(DEAD_SNAKE_BODY_V, DEAD_SNAKE_TYPE, "DeadSnakeBody_v.gif");
+        addCell(DEAD_SNAKE_BODY_RU, DEAD_SNAKE_TYPE, "DeadSnakeBody_ru.gif");
+        addCell(DEAD_SNAKE_BODY_RD, DEAD_SNAKE_TYPE, "DeadSnakeBody_rd.gif");
+        addCell(DEAD_SNAKE_BODY_LU, DEAD_SNAKE_TYPE, "DeadSnakeBody_lu.gif");
+        addCell(DEAD_SNAKE_BODY_LD, DEAD_SNAKE_TYPE, "DeadSnakeBody_ld.gif");
+        addCell(DEAD_SNAKE_TAIL_R, DEAD_SNAKE_TYPE, "DeadSnakeTail_r.gif");
+        addCell(DEAD_SNAKE_TAIL_L, DEAD_SNAKE_TYPE, "DeadSnakeTail_l.gif");
+        addCell(DEAD_SNAKE_TAIL_U, DEAD_SNAKE_TYPE, "DeadSnakeTail_u.gif");
+        addCell(DEAD_SNAKE_TAIL_D, DEAD_SNAKE_TYPE, "DeadSnakeTail_d.gif");
         MediaTracker mediaTracker = new MediaTracker(component);
         for (Enumeration e = cells.elements(); e.hasMoreElements(); ) {
             Cell cell = (Cell) e.nextElement();

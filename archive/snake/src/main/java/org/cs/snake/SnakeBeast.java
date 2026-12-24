@@ -399,20 +399,20 @@ class SnakeBeast extends Thread {
 			}
 			id = gameSpace.getCell(x, y).id;
 			switch (id) {
-				case Cell.SNAKE_HEAD_R: id = Cell.DID_SNAKE_HEAD_R; break;
-				case Cell.SNAKE_HEAD_L: id = Cell.DID_SNAKE_HEAD_L; break;
-				case Cell.SNAKE_HEAD_U: id = Cell.DID_SNAKE_HEAD_U; break;
-				case Cell.SNAKE_HEAD_D: id = Cell.DID_SNAKE_HEAD_D; break;
-				case Cell.SNAKE_BODY_H: id = Cell.DID_SNAKE_BODY_H; break;
-				case Cell.SNAKE_BODY_V: id = Cell.DID_SNAKE_BODY_V; break;
-				case Cell.SNAKE_BODY_RU: id = Cell.DID_SNAKE_BODY_RU; break;
-				case Cell.SNAKE_BODY_RD: id = Cell.DID_SNAKE_BODY_RD; break;
-				case Cell.SNAKE_BODY_LU: id = Cell.DID_SNAKE_BODY_LU; break;
-				case Cell.SNAKE_BODY_LD: id = Cell.DID_SNAKE_BODY_LD; break;
-				case Cell.SNAKE_TAIL_R: id = Cell.DID_SNAKE_TAIL_R; break;
-				case Cell.SNAKE_TAIL_L: id = Cell.DID_SNAKE_TAIL_L; break;
-				case Cell.SNAKE_TAIL_U: id = Cell.DID_SNAKE_TAIL_U; break;
-				case Cell.SNAKE_TAIL_D: id = Cell.DID_SNAKE_TAIL_D; break;
+				case Cell.SNAKE_HEAD_R: id = Cell.DEAD_SNAKE_HEAD_R; break;
+				case Cell.SNAKE_HEAD_L: id = Cell.DEAD_SNAKE_HEAD_L; break;
+				case Cell.SNAKE_HEAD_U: id = Cell.DEAD_SNAKE_HEAD_U; break;
+				case Cell.SNAKE_HEAD_D: id = Cell.DEAD_SNAKE_HEAD_D; break;
+				case Cell.SNAKE_BODY_H: id = Cell.DEAD_SNAKE_BODY_H; break;
+				case Cell.SNAKE_BODY_V: id = Cell.DEAD_SNAKE_BODY_V; break;
+				case Cell.SNAKE_BODY_RU: id = Cell.DEAD_SNAKE_BODY_RU; break;
+				case Cell.SNAKE_BODY_RD: id = Cell.DEAD_SNAKE_BODY_RD; break;
+				case Cell.SNAKE_BODY_LU: id = Cell.DEAD_SNAKE_BODY_LU; break;
+				case Cell.SNAKE_BODY_LD: id = Cell.DEAD_SNAKE_BODY_LD; break;
+				case Cell.SNAKE_TAIL_R: id = Cell.DEAD_SNAKE_TAIL_R; break;
+				case Cell.SNAKE_TAIL_L: id = Cell.DEAD_SNAKE_TAIL_L; break;
+				case Cell.SNAKE_TAIL_U: id = Cell.DEAD_SNAKE_TAIL_U; break;
+				case Cell.SNAKE_TAIL_D: id = Cell.DEAD_SNAKE_TAIL_D; break;
 			}
 			gameSpace.addCell(x, y, Cell.get (id));
 			if  (x == headX && y == headY) {
