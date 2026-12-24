@@ -17,14 +17,26 @@ class Game {
 
     private static final int KEY_QUEUE_SIZE = 16;
 
-    private record Point(int x, int y) {
+    record Point(int x, int y) {
         Point move(Direction direction) {
             return new Point(x + direction.dx, y + direction.dy);
         }
     }
 
     /** A piece of the snake and the direction to the next piece, towards the head. */
-    private record Segment(Point point, Direction direction) {
+    record Segment(Point point, Direction direction) {
+    }
+
+    /**
+     * What the last step has changed; lets the view animate it.
+     *
+     * @param head where the head was and where it went
+     * @param neck the body piece that has replaced the head
+     * @param tail where the tail was and where it went, or {@code null} if it stayed
+     * @param tailCovers the body piece that the tail has replaced, or {@code null}
+     * @param eaten what the head has replaced, or {@code null}
+     */
+    record Move(Segment head, Cell neck, Segment tail, Cell tailCovers, Cell eaten) {
     }
 
     private final RandomGenerator random;
@@ -42,6 +54,7 @@ class Game {
     private int lives;
     private int steps;
     private boolean over;
+    private Move lastMove;
 
     Game(ArrowMode arrowMode, RandomGenerator random) {
         this.arrowMode = arrowMode;
@@ -91,8 +104,11 @@ class Game {
         if (over) {
             return;
         }
-        moveTail();
+        Segment oldTail = growth > 0 ? null : body.getFirst();
+        Cell tailCovers = moveTail();
         Cell eaten = moveHead();
+        Segment neck = body.getLast();
+        lastMove = new Move(neck, cellAt(neck.point.x, neck.point.y), oldTail, tailCovers, eaten);
         if (eaten != null) {
             eat(eaten);
         }
@@ -106,14 +122,17 @@ class Game {
         }
     }
 
-    private void moveTail() {
+    /** Returns the body piece the tail has replaced, or null if the tail stays. */
+    private Cell moveTail() {
         if (growth > 0) {
             growth--;
-            return;
+            return null;
         }
         setCell(body.removeFirst().point, null);
         Segment tail = body.getFirst();
+        Cell covered = cellAt(tail.point.x, tail.point.y);
         setCell(tail.point, Cell.tail(tail.direction));
+        return covered;
     }
 
     /** Returns what was in the cell the head has moved to. */
@@ -214,6 +233,11 @@ class Game {
 
     Cell cellAt(int x, int y) {
         return cells[x][y];
+    }
+
+    /** The last step, or {@code null} if there were none. */
+    Move lastMove() {
+        return lastMove;
     }
 
     int length() {

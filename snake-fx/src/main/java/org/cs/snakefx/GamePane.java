@@ -53,6 +53,10 @@ class GamePane extends BorderPane {
     private int hiscore;
     // System.nanoTime() of the upcoming events
     private long nextStep;
+    /** Time between the last step and the next one. */
+    private long stepDuration;
+    /** How much of the last step is already shown, from 0 to 1. */
+    private double progress;
     private long nextSpawn;
     private long burial;
 
@@ -165,7 +169,9 @@ class GamePane extends BorderPane {
 
     private void go() {
         long now = System.nanoTime();
-        nextStep = now + stepDelay();
+        // after a pause the snake goes on from where it has stopped
+        stepDuration = stepDelay();
+        nextStep = now + Math.round((1 - progress) * stepDuration);
         nextSpawn = now + spawnDelay();
         setState(State.RUNNING);
         timer.start();
@@ -183,6 +189,7 @@ class GamePane extends BorderPane {
 
     private void newGame() {
         game = new Game(arrowModeChoice.getValue(), random);
+        progress = 0;
         setState(State.READY);
         refresh();
     }
@@ -194,6 +201,8 @@ class GamePane extends BorderPane {
                 game.burySnake();
                 setState(State.OVER);
                 refresh();
+            } else {
+                draw(now);
             }
             return;
         }
@@ -207,7 +216,8 @@ class GamePane extends BorderPane {
             game.step();
             // Count from the planned time so that frame rounding does not slow
             // the snake down, but don't rush to catch up after a long freeze.
-            nextStep = Math.max(nextStep + stepDelay(), now);
+            stepDuration = stepDelay();
+            nextStep = Math.max(nextStep + stepDuration, now);
             changed = true;
             if (game.isOver()) {
                 burial = now + DEATH_DELAY;
@@ -215,8 +225,15 @@ class GamePane extends BorderPane {
             }
         }
         if (changed) {
-            refresh();
+            refreshStatus();
         }
+        draw(now);
+    }
+
+    /** Draws the snake on its way between the last step and the next one. */
+    private void draw(long now) {
+        progress = Math.min(1, Math.max(0, 1 - (double) (nextStep - now) / stepDuration));
+        fieldView.draw(game, progress);
     }
 
     private long stepDelay() {
@@ -236,7 +253,11 @@ class GamePane extends BorderPane {
     }
 
     private void refresh() {
-        fieldView.draw(game);
+        fieldView.draw(game, progress);
+        refreshStatus();
+    }
+
+    private void refreshStatus() {
         hiscoreLabel.setText(Integer.toString(hiscore));
         scoreLabel.setText(Integer.toString(game.score()));
         livesLabel.setText(Integer.toString(game.lives()));

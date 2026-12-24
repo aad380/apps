@@ -170,4 +170,27 @@ class GameTest {
     void everyCellHasImage(Cell cell) {
         assertNotNull(Cell.class.getResource("/images/" + cell.imageName));
     }
+
+    @Test
+    void lastMoveTellsWhatHasChanged() {
+        assertNull(game.lastMove());
+        game.putCell(X, Y - 1, Cell.SILVER);
+        game.pressArrow(Direction.RIGHT);
+        game.step();
+        Game.Move move = game.lastMove();
+        assertEquals(new Game.Segment(new Game.Point(X, Y), Direction.UP), move.head());
+        assertEquals(Cell.SNAKE_BODY_RU, move.neck());
+        assertEquals(new Game.Segment(new Game.Point(X + 3, Y), Direction.LEFT), move.tail());
+        assertEquals(Cell.SNAKE_BODY_H, move.tailCovers());
+        assertEquals(Cell.SILVER, move.eaten());
+    }
+
+    @Test
+    void tailStaysInLastMoveWhenSnakeGrows() {
+        game.putCell(X - 1, Y, Cell.SILVER);
+        steps(2);
+        assertNull(game.lastMove().tail());
+        assertNull(game.lastMove().tailCovers());
+        assertNull(game.lastMove().eaten());
+    }
 }
