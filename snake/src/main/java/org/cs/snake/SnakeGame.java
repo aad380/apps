@@ -113,17 +113,6 @@ class SnakeGame extends Panel {
 		resize (600, 460);
 	} // SnakeGame constructor
 
-	protected void finalize () throws Throwable {
-		if (snake.isAlive ()) {
-			snake.stop ();
-		}
-		if (beastGenerator.isAlive ()) {
-			beastGenerator.stop ();
-		}
-		snake = null;
-		beastGenerator = null;
-	}
-
 	public boolean action (Event evt, Object obj) {
 		if (evt.target instanceof Button ) {
 			String label = (String) obj;
@@ -251,16 +240,14 @@ class SnakeGame extends Panel {
 	}
 
 	void gameOver () {
-		// called by snake and stop snake
+		// called by snake as its last action
 		//
+		beastGenerator.terminate ();
 		// buttons
 		goButton.disable ();
 		pauseButton.disable ();
 		restartButton.enable ();
 		restartButton.requestFocus ();
-		// stop beasts
-		beastGenerator.stop ();
-		snake.stop ();		// must be last command
 	}
 
 	void clearGameSpace () {
@@ -315,14 +302,22 @@ class SnakeGame extends Panel {
 		pauseButton.requestFocus ();
 	}
 
-	public synchronized void doRestart () {
-		// stop old beasts
-		if (snake.isAlive ()) {
-			snake.stop ();
+	public void doRestart () {
+		// Wait for the old beasts before touching the game space. This must be
+		// done without holding the lock: snake may be blocked in printStatus.
+		snake.terminate ();
+		beastGenerator.terminate ();
+		try {
+			snake.join ();
+			beastGenerator.join ();
+		} catch (InterruptedException e) {
+			Thread.currentThread ().interrupt ();
+			return;
 		}
-		if (beastGenerator.isAlive ()) {
-			beastGenerator.stop ();
-		}
+		startNewGame ();
+	}
+
+	private synchronized void startNewGame () {
 		clearGameSpace ();
 		keyQueue.clear ();
 		// init properties

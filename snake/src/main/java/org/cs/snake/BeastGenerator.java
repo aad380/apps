@@ -19,7 +19,8 @@ class BeastGenerator extends Thread {
     private int xCells;
     private int yCells;
 
-    boolean pause;
+    volatile boolean pause;
+    private volatile boolean stopped;
 
     BeastGenerator(GameSpace gameSpace, SnakeBeast snake) {
         this.gameSpace = gameSpace;
@@ -32,7 +33,7 @@ class BeastGenerator extends Thread {
     }
 
     public void run() {
-        while (true) {
+        while (!stopped) {
             if (pause) {
                 try {
                     sleep(250);
@@ -43,12 +44,16 @@ class BeastGenerator extends Thread {
                     sleep(Math.abs(random.nextLong()) % 8000L);
                 } catch (InterruptedException e) {
                 }
-                if (!pause) {
+                if (!pause && !stopped) {
                     addBeast();
                 }
             }
         }
+    }
 
+    void terminate() {
+        stopped = true;
+        interrupt();
     }
 
     private void addBeast() {

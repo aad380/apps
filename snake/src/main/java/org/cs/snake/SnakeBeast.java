@@ -25,7 +25,9 @@ class SnakeBeast extends Thread {
 	int		deltaX[][], deltaY[][],
 			xSize, ySize, level, steps, bonuses, lives, arrowMode,
 			headX, headY, tailX, tailY, direction, length, score;
-	boolean		eatMySelf, pause;
+	boolean		eatMySelf;
+	volatile boolean	pause;
+	private volatile boolean	stopped;
 
 	SnakeBeast (
 		int		startLength,
@@ -95,7 +97,7 @@ class SnakeBeast extends Thread {
 	}
 
 	public void run () {
-		while (!gameOver) {
+		while (!gameOver && !stopped) {
 			if (pause) {
 				try {
 					sleep (250);
@@ -104,15 +106,23 @@ class SnakeBeast extends Thread {
 				try {
 					sleep ((11 - level) * 25);
 				} catch (InterruptedException e) {}
-				if (!pause) {
+				if (!pause && !stopped) {
 					step ();
 					manager.printStatus (length, score, lives, steps);
 				}
 			}
 		}
-		killSnake ();
-		manager.gameOver ();
-		// not reached
+		if (!stopped) {
+			killSnake ();
+		}
+		if (!stopped) {
+			manager.gameOver ();
+		}
+	}
+
+	void terminate () {
+		stopped = true;
+		interrupt ();
 	}
 
 	private void step () {
@@ -373,6 +383,9 @@ class SnakeBeast extends Thread {
 	void killSnake () {
 		int	x, y, dx, dy, id;
 		try {sleep (1000);} catch (InterruptedException e) {}
+		if (stopped) {
+			return;
+		}
 		x = tailX;
 		y = tailY;
 		while (true) {
