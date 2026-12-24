@@ -36,7 +36,7 @@ class LoadInfo extends Thread {
 			}
 			while ((line = is.readLine ()) != null) {
 				newInfo += line + "\n";
-				yield ();
+				Thread.yield ();
 			}
 		} catch (IOException e) {
 			ta.appendText ("*** IOException: while reading " + fileName + " ***\n");
