@@ -1,6 +1,5 @@
 package org.cs.snake;
 
-import java.applet.Applet;
 import java.awt.*;
 
 /**
@@ -35,15 +34,9 @@ class SnakeGame extends Panel {
 
 	// game properties
 	private int	level, arrowMode, score, maxscore, length, lives, steps;
-	private Applet applet;
 	private boolean	aboutFlag;
 
 	SnakeGame (TextArea aboutTextArea) {
-		this (aboutTextArea, null);
-	}
-
-	SnakeGame (TextArea aboutTextArea, Applet applet) {
-		this.applet = applet;
 		aboutFlag = false;
 		// button panel
 		buttonPanel = new Panel ();
@@ -52,9 +45,7 @@ class SnakeGame extends Panel {
 		buttonPanel.add (pauseButton = new Button ("Pause"));
 		buttonPanel.add (restartButton = new Button ("Restart"));
 		buttonPanel.add (aboutButton = new Button ("About"));
-		if (applet == null) {
-			buttonPanel.add (new Button ("Quit"));
-		}
+		buttonPanel.add (new Button ("Quit"));
 		buttonPanel.add (new Label (" Level: ", Label.RIGHT));
 		buttonPanel.add (levelChoice = new Choice ());
 		for (int i = 1; i <= 10; ++ i) {
@@ -234,9 +225,7 @@ class SnakeGame extends Panel {
 			}
 			break;
 		case 'q':
-			if (applet == null) {
-				doQuit ();
-			}
+			doQuit ();
 			break;
 		}
 		return true;
@@ -308,18 +297,14 @@ class SnakeGame extends Panel {
 			//snake.resume ();
 			snake.pause = false;
 		} else {
-			if (applet == null) {
-				snake.setDaemon (true);
-			}
+			snake.setDaemon (true);
 			snake.start ();
 		}
 		if (beastGenerator.isAlive ()) {
 			//beastGenerator.resume ();
 			beastGenerator.pause = false;
 		} else {
-			if (applet == null) {
-				beastGenerator.setDaemon (true);
-			}
+			beastGenerator.setDaemon (true);
 			beastGenerator.start ();
 		}
 		// buttons
@@ -364,9 +349,7 @@ class SnakeGame extends Panel {
 	}
 
 	void doQuit () {
-		if (applet == null) {
-			System.exit (0);
-		}
+		System.exit (0);
 	}
 
 } // class SnakeGame

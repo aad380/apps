@@ -1,11 +1,8 @@
 package org.cs.snake;
 
-import java.applet.Applet;
 import java.awt.*;
 import java.io.DataInputStream;
-import java.io.FileInputStream;
 import java.io.IOException;
-import java.net.URL;
 
 /**
  * Created by aad on 29.08.2016.
@@ -14,12 +11,10 @@ class LoadInfo extends Thread {
 
 	TextArea ta;
 	String		fileName;
-	Applet applet;
 
-	LoadInfo (TextArea ta, String fileName, Applet applet) {
+	LoadInfo (TextArea ta, String fileName) {
 		this.ta = ta;
 		this.fileName = fileName;
-		this.applet = applet;
 	}
 
 	public void run () {
@@ -29,11 +24,7 @@ class LoadInfo extends Thread {
 		ta.appendText (info);
 		DataInputStream is;
 		try {
-			if (applet == null) {
-				is = new DataInputStream (this.getClass().getClassLoader().getResourceAsStream(fileName));
-			} else {
-				is = new DataInputStream ((new URL(applet.getDocumentBase (), fileName)).openStream());
-			}
+			is = new DataInputStream (this.getClass().getClassLoader().getResourceAsStream(fileName));
 			while ((line = is.readLine ()) != null) {
 				newInfo += line + "\n";
 				Thread.yield ();

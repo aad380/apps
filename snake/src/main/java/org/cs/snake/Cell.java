@@ -1,6 +1,5 @@
 package org.cs.snake;
 
-import java.applet.Applet;
 import java.awt.*;
 import java.io.File;
 import java.net.URL;
@@ -73,69 +72,57 @@ class Cell {
 
     private static Vector cells;
 
-    private static void addCell(int id, int type, String fileName, Applet applet) {
-        Image image;
-        if (applet != null) {
-            image = applet.getImage(applet.getDocumentBase(), imagesPath + separator + fileName);
-        } else {
-            URL url = Cell.class.getClassLoader().getResource(imagesPath + separator + fileName);
-            image = Toolkit.getDefaultToolkit().getImage(url);
-        }
+    private static void addCell(int id, int type, String fileName) {
+        URL url = Cell.class.getClassLoader().getResource(imagesPath + separator + fileName);
+        Image image = Toolkit.getDefaultToolkit().getImage(url);
         cells.setElementAt(new Cell(image, type, id), id);
     }
 
     public static void initCells(String imagesPath, Component component) {
-        initCells(imagesPath, component, null);
-    }
-
-    public static void initCells(String imagesPath, Component component, Applet applet) {
         Cell.imagesPath = imagesPath;
         cells = new Vector();
         cells.setSize(50);
-        if (applet != null) {
-            applet.showStatus("Load images.");
-        }
-        addCell(BLANK, BLANK_TYPE, "Blank.gif", applet);
-        addCell(SNAKE_HEAD_R, SNAKE_TYPE, "SnakeHead_r.gif", applet);
-        addCell(SNAKE_HEAD_L, SNAKE_TYPE, "SnakeHead_l.gif", applet);
-        addCell(SNAKE_HEAD_U, SNAKE_TYPE, "SnakeHead_u.gif", applet);
-        addCell(SNAKE_HEAD_D, SNAKE_TYPE, "SnakeHead_d.gif", applet);
-        addCell(SNAKE_BODY_H, SNAKE_TYPE, "SnakeBody_h.gif", applet);
-        addCell(SNAKE_BODY_V, SNAKE_TYPE, "SnakeBody_v.gif", applet);
-        addCell(SNAKE_BODY_RU, SNAKE_TYPE, "SnakeBody_ru.gif", applet);
-        addCell(SNAKE_BODY_RD, SNAKE_TYPE, "SnakeBody_rd.gif", applet);
-        addCell(SNAKE_BODY_LU, SNAKE_TYPE, "SnakeBody_lu.gif", applet);
-        addCell(SNAKE_BODY_LD, SNAKE_TYPE, "SnakeBody_ld.gif", applet);
-        addCell(SNAKE_TAIL_R, SNAKE_TYPE, "SnakeTail_r.gif", applet);
-        addCell(SNAKE_TAIL_L, SNAKE_TYPE, "SnakeTail_l.gif", applet);
-        addCell(SNAKE_TAIL_U, SNAKE_TYPE, "SnakeTail_u.gif", applet);
-        addCell(SNAKE_TAIL_D, SNAKE_TYPE, "SnakeTail_d.gif", applet);
-        addCell(LIFE, LIFE_TYPE, "Life.gif", applet);
-        addCell(DEATH, DEATH_TYPE, "Death.gif", applet);
-        addCell(GOLD, GOLD_TYPE, "Gold.gif", applet);
-        addCell(SILVER, SILVER_TYPE, "Silver.gif", applet);
-        addCell(BORDER_R, BORDER_TYPE, "Border_r.gif", applet);
-        addCell(BORDER_L, BORDER_TYPE, "Border_l.gif", applet);
-        addCell(BORDER_U, BORDER_TYPE, "Border_u.gif", applet);
-        addCell(BORDER_D, BORDER_TYPE, "Border_d.gif", applet);
-        addCell(BORDER_LU, BORDER_TYPE, "Border_lu.gif", applet);
-        addCell(BORDER_RU, BORDER_TYPE, "Border_ru.gif", applet);
-        addCell(BORDER_RD, BORDER_TYPE, "Border_rd.gif", applet);
-        addCell(BORDER_LD, BORDER_TYPE, "Border_ld.gif", applet);
-        addCell(DID_SNAKE_HEAD_R, DID_SNAKE_TYPE, "DidSnakeHead_r.gif", applet);
-        addCell(DID_SNAKE_HEAD_L, DID_SNAKE_TYPE, "DidSnakeHead_l.gif", applet);
-        addCell(DID_SNAKE_HEAD_U, DID_SNAKE_TYPE, "DidSnakeHead_u.gif", applet);
-        addCell(DID_SNAKE_HEAD_D, DID_SNAKE_TYPE, "DidSnakeHead_d.gif", applet);
-        addCell(DID_SNAKE_BODY_H, DID_SNAKE_TYPE, "DidSnakeBody_h.gif", applet);
-        addCell(DID_SNAKE_BODY_V, DID_SNAKE_TYPE, "DidSnakeBody_v.gif", applet);
-        addCell(DID_SNAKE_BODY_RU, DID_SNAKE_TYPE, "DidSnakeBody_ru.gif", applet);
-        addCell(DID_SNAKE_BODY_RD, DID_SNAKE_TYPE, "DidSnakeBody_rd.gif", applet);
-        addCell(DID_SNAKE_BODY_LU, DID_SNAKE_TYPE, "DidSnakeBody_lu.gif", applet);
-        addCell(DID_SNAKE_BODY_LD, DID_SNAKE_TYPE, "DidSnakeBody_ld.gif", applet);
-        addCell(DID_SNAKE_TAIL_R, DID_SNAKE_TYPE, "DidSnakeTail_r.gif", applet);
-        addCell(DID_SNAKE_TAIL_L, DID_SNAKE_TYPE, "DidSnakeTail_l.gif", applet);
-        addCell(DID_SNAKE_TAIL_U, DID_SNAKE_TYPE, "DidSnakeTail_u.gif", applet);
-        addCell(DID_SNAKE_TAIL_D, DID_SNAKE_TYPE, "DidSnakeTail_d.gif", applet);
+        addCell(BLANK, BLANK_TYPE, "Blank.gif");
+        addCell(SNAKE_HEAD_R, SNAKE_TYPE, "SnakeHead_r.gif");
+        addCell(SNAKE_HEAD_L, SNAKE_TYPE, "SnakeHead_l.gif");
+        addCell(SNAKE_HEAD_U, SNAKE_TYPE, "SnakeHead_u.gif");
+        addCell(SNAKE_HEAD_D, SNAKE_TYPE, "SnakeHead_d.gif");
+        addCell(SNAKE_BODY_H, SNAKE_TYPE, "SnakeBody_h.gif");
+        addCell(SNAKE_BODY_V, SNAKE_TYPE, "SnakeBody_v.gif");
+        addCell(SNAKE_BODY_RU, SNAKE_TYPE, "SnakeBody_ru.gif");
+        addCell(SNAKE_BODY_RD, SNAKE_TYPE, "SnakeBody_rd.gif");
+        addCell(SNAKE_BODY_LU, SNAKE_TYPE, "SnakeBody_lu.gif");
+        addCell(SNAKE_BODY_LD, SNAKE_TYPE, "SnakeBody_ld.gif");
+        addCell(SNAKE_TAIL_R, SNAKE_TYPE, "SnakeTail_r.gif");
+        addCell(SNAKE_TAIL_L, SNAKE_TYPE, "SnakeTail_l.gif");
+        addCell(SNAKE_TAIL_U, SNAKE_TYPE, "SnakeTail_u.gif");
+        addCell(SNAKE_TAIL_D, SNAKE_TYPE, "SnakeTail_d.gif");
+        addCell(LIFE, LIFE_TYPE, "Life.gif");
+        addCell(DEATH, DEATH_TYPE, "Death.gif");
+        addCell(GOLD, GOLD_TYPE, "Gold.gif");
+        addCell(SILVER, SILVER_TYPE, "Silver.gif");
+        addCell(BORDER_R, BORDER_TYPE, "Border_r.gif");
+        addCell(BORDER_L, BORDER_TYPE, "Border_l.gif");
+        addCell(BORDER_U, BORDER_TYPE, "Border_u.gif");
+        addCell(BORDER_D, BORDER_TYPE, "Border_d.gif");
+        addCell(BORDER_LU, BORDER_TYPE, "Border_lu.gif");
+        addCell(BORDER_RU, BORDER_TYPE, "Border_ru.gif");
+        addCell(BORDER_RD, BORDER_TYPE, "Border_rd.gif");
+        addCell(BORDER_LD, BORDER_TYPE, "Border_ld.gif");
+        addCell(DID_SNAKE_HEAD_R, DID_SNAKE_TYPE, "DidSnakeHead_r.gif");
+        addCell(DID_SNAKE_HEAD_L, DID_SNAKE_TYPE, "DidSnakeHead_l.gif");
+        addCell(DID_SNAKE_HEAD_U, DID_SNAKE_TYPE, "DidSnakeHead_u.gif");
+        addCell(DID_SNAKE_HEAD_D, DID_SNAKE_TYPE, "DidSnakeHead_d.gif");
+        addCell(DID_SNAKE_BODY_H, DID_SNAKE_TYPE, "DidSnakeBody_h.gif");
+        addCell(DID_SNAKE_BODY_V, DID_SNAKE_TYPE, "DidSnakeBody_v.gif");
+        addCell(DID_SNAKE_BODY_RU, DID_SNAKE_TYPE, "DidSnakeBody_ru.gif");
+        addCell(DID_SNAKE_BODY_RD, DID_SNAKE_TYPE, "DidSnakeBody_rd.gif");
+        addCell(DID_SNAKE_BODY_LU, DID_SNAKE_TYPE, "DidSnakeBody_lu.gif");
+        addCell(DID_SNAKE_BODY_LD, DID_SNAKE_TYPE, "DidSnakeBody_ld.gif");
+        addCell(DID_SNAKE_TAIL_R, DID_SNAKE_TYPE, "DidSnakeTail_r.gif");
+        addCell(DID_SNAKE_TAIL_L, DID_SNAKE_TYPE, "DidSnakeTail_l.gif");
+        addCell(DID_SNAKE_TAIL_U, DID_SNAKE_TYPE, "DidSnakeTail_u.gif");
+        addCell(DID_SNAKE_TAIL_D, DID_SNAKE_TYPE, "DidSnakeTail_d.gif");
         MediaTracker mediaTracker = new MediaTracker(component);
         for (Enumeration e = cells.elements(); e.hasMoreElements(); ) {
             Cell cell = (Cell) e.nextElement();
@@ -153,9 +140,6 @@ class Cell {
         if (mediaTracker.isErrorAny()) {
             System.err.println("image load error.");
             System.exit(1);
-        }
-        if (applet != null) {
-            applet.showStatus("");
         }
     }
 
