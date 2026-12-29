@@ -1,3 +1,4 @@
 gradlew		eol=lf
 *.sh		eol=lf
+*.groovy	eol=lf
 *.ttf		-text
